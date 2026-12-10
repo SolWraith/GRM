@@ -67,8 +67,68 @@ class _SplashScreenState
   }
 }
 
-class DatasetListScreen extends StatelessWidget {
+class DatasetListScreen extends StatefulWidget {
   const DatasetListScreen({super.key});
+
+  @override
+  State<DatasetListScreen> createState() =>
+      _DatasetListScreenState();
+}
+
+class _DatasetListScreenState
+    extends State<DatasetListScreen> {
+
+  final List<String> datasets = [];
+
+  void createDataset() {
+    final controller =
+        TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text(
+            'Create Dataset',
+          ),
+          content: TextField(
+            controller: controller,
+            decoration:
+                const InputDecoration(
+              hintText: 'Dataset Name',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text(
+                'Cancel',
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final name =
+                    controller.text.trim();
+
+                if (name.isNotEmpty) {
+                  setState(() {
+                    datasets.add(name);
+                  });
+                }
+
+                Navigator.pop(context);
+              },
+              child: const Text(
+                'Create',
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,15 +136,29 @@ class DatasetListScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('GRM'),
       ),
-      body: const Center(
-        child: Text(
-          'No datasets yet',
-          style: TextStyle(fontSize: 20),
-        ),
-      ),
+      body: datasets.isEmpty
+          ? const Center(
+              child: Text(
+                'No datasets yet',
+                style: TextStyle(
+                  fontSize: 20,
+                ),
+              ),
+            )
+          : ListView.builder(
+              itemCount: datasets.length,
+              itemBuilder:
+                  (context, index) {
+                return ListTile(
+                  title: Text(
+                    datasets[index],
+                  ),
+                );
+              },
+            ),
       floatingActionButton:
           FloatingActionButton(
-        onPressed: () {},
+        onPressed: createDataset,
         child: const Icon(Icons.add),
       ),
     );
