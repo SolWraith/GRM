@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/logo-grm-1024.png"
+  adaptive_icon_background: "#E6D7A8"
+  adaptive_icon_foreground: "assets/images/logo-grm-1024.png"

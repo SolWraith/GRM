@@ -15,7 +15,7 @@ class GrmApp extends StatelessWidget {
       title: 'GRM',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFE8D8B5),
+        scaffoldBackgroundColor: const Color(0xFFE6D7A8),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF8B6A3D),
         ),
