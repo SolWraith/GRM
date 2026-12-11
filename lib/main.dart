@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'models/dataset.dart';
+import 'services/storage_service.dart';
 
 void main() {
   runApp(const GrmApp());
@@ -79,7 +80,15 @@ class DatasetListScreen extends StatefulWidget {
 class _DatasetListScreenState
     extends State<DatasetListScreen> {
 
+  final StorageService storageService =
+    StorageService();
   final List<Dataset> datasets = [];
+
+  @override
+  void initState() {
+    super.initState();
+    loadDatasets();
+  }
 
   void createDataset() {
     final controller =
@@ -121,6 +130,10 @@ class _DatasetListScreenState
                       ),
                     );
                   });
+
+                  storageService.saveDatasets(
+                    datasets,
+                  );
                 }
 
                 Navigator.pop(context);
@@ -167,5 +180,15 @@ class _DatasetListScreenState
         child: const Icon(Icons.add),
       ),
     );
+  }
+
+  Future<void> loadDatasets() async {
+    final loadedDatasets =
+        await storageService.loadDatasets();
+
+    setState(() {
+      datasets.clear();
+      datasets.addAll(loadedDatasets);
+    });
   }
 }
