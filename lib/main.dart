@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'models/dataset.dart';
 
 void main() {
   runApp(const GrmApp());
@@ -78,7 +79,7 @@ class DatasetListScreen extends StatefulWidget {
 class _DatasetListScreenState
     extends State<DatasetListScreen> {
 
-  final List<String> datasets = [];
+  final List<Dataset> datasets = [];
 
   void createDataset() {
     final controller =
@@ -114,7 +115,11 @@ class _DatasetListScreenState
 
                 if (name.isNotEmpty) {
                   setState(() {
-                    datasets.add(name);
+                    datasets.add(
+                      Dataset(
+                        name: name,
+                      ),
+                    );
                   });
                 }
 
@@ -151,7 +156,7 @@ class _DatasetListScreenState
                   (context, index) {
                 return ListTile(
                   title: Text(
-                    datasets[index],
+                    datasets[index].name,
                   ),
                 );
               },
