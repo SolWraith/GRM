@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 class CollapsibleSection extends StatefulWidget {
   final String title;
   final Widget child;
+  final bool initiallyExpanded;
 
   const CollapsibleSection({
     super.key,
     required this.title,
     required this.child,
+    this.initiallyExpanded = false,
   });
 
   @override
@@ -18,7 +20,13 @@ class CollapsibleSection extends StatefulWidget {
 class _CollapsibleSectionState
     extends State<CollapsibleSection> {
 
-  bool expanded = false;
+  late bool expanded;
+
+  @override
+  void initState() {
+    super.initState();
+    expanded = widget.initiallyExpanded;
+  }
 
   @override
   Widget build(BuildContext context) {

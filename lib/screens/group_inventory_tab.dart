@@ -13,6 +13,7 @@ class GroupInventoryTab extends StatelessWidget {
       children: const [
         CollapsibleSection(
           title: 'Currency',
+          initiallyExpanded: true,
           child: Text('Currency'),
         ),
         CollapsibleSection(
@@ -65,6 +66,7 @@ class GroupInventoryTab extends StatelessWidget {
         ),
         CollapsibleSection(
           title: 'To Sell',
+          initiallyExpanded: true,
           child: Text('To Sell'),
         ),
       ],
