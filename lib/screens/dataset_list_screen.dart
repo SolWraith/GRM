@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/dataset.dart';
 import '../services/storage_service.dart';
+import 'dataset_screen.dart';
 
 class DatasetListScreen extends StatefulWidget {
   const DatasetListScreen({super.key});
@@ -15,13 +16,24 @@ class _DatasetListScreenState
     extends State<DatasetListScreen> {
 
   final StorageService storageService =
-    StorageService();
+      StorageService();
+
   final List<Dataset> datasets = [];
 
   @override
   void initState() {
     super.initState();
     loadDatasets();
+  }
+
+  Future<void> loadDatasets() async {
+    final loadedDatasets =
+        await storageService.loadDatasets();
+
+    setState(() {
+      datasets.clear();
+      datasets.addAll(loadedDatasets);
+    });
   }
 
   void createDataset() {
@@ -65,7 +77,8 @@ class _DatasetListScreenState
                     );
                   });
 
-                  storageService.saveDatasets(
+                  storageService
+                      .saveDatasets(
                     datasets,
                   );
                 }
@@ -105,6 +118,18 @@ class _DatasetListScreenState
                   title: Text(
                     datasets[index].name,
                   ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            DatasetScreen(
+                          dataset:
+                              datasets[index],
+                        ),
+                      ),
+                    );
+                  },
                 );
               },
             ),
@@ -114,15 +139,5 @@ class _DatasetListScreenState
         child: const Icon(Icons.add),
       ),
     );
-  }
-
-  Future<void> loadDatasets() async {
-    final loadedDatasets =
-        await storageService.loadDatasets();
-
-    setState(() {
-      datasets.clear();
-      datasets.addAll(loadedDatasets);
-    });
   }
 }
