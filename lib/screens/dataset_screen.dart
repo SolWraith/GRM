@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/dataset.dart';
+import 'group_inventory_tab.dart';
 
 class DatasetScreen extends StatelessWidget {
   final Dataset dataset;
@@ -27,11 +28,7 @@ class DatasetScreen extends StatelessWidget {
         ),
         body: const TabBarView(
           children: [
-            Center(
-              child: Text(
-                'Group Inventory',
-              ),
-            ),
+            GroupInventoryTab(),
           ],
         ),
       ),
