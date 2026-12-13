@@ -19,9 +19,14 @@ class CurrencySection extends StatelessWidget {
             child: Text(label),
           ),
           const SizedBox(width: 8),
-          const Expanded(
+          const SizedBox(
+            width: 60,
             child: Text('0'),
           ),
+          const SizedBox(width: 8),
+          const Text('Weight (kg)'),
+          const SizedBox(width: 8),
+          Text('0.00'),
         ],
       ),
     );
@@ -44,6 +49,17 @@ class CurrencySection extends StatelessWidget {
               ),
             ),
             Text('0'),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Total Weight (kg)',
+              ),
+            ),
+            Text('0.00'),
           ],
         ),
       ],
