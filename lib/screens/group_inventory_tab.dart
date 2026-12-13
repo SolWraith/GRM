@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/collapsible_section.dart';
+import '../widgets/currency_section.dart';
 
 class GroupInventoryTab extends StatelessWidget {
   const GroupInventoryTab({
@@ -14,7 +15,7 @@ class GroupInventoryTab extends StatelessWidget {
         CollapsibleSection(
           title: 'Currency',
           initiallyExpanded: true,
-          child: Text('Currency'),
+          child: CurrencySection(),
         ),
         CollapsibleSection(
           title: 'Gems',
