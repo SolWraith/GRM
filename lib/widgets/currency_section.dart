@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../models/currency_data.dart';
+
 class CurrencySection extends StatelessWidget {
   const CurrencySection({
     super.key,
@@ -7,7 +9,11 @@ class CurrencySection extends StatelessWidget {
 
   Widget currencyRow(
     String label,
+    int value,
   ) {
+    final weight =
+        (value * 0.01).toStringAsFixed(2);
+
     return Padding(
       padding: const EdgeInsets.symmetric(
         vertical: 4,
@@ -19,14 +25,32 @@ class CurrencySection extends StatelessWidget {
             child: Text(label),
           ),
           const SizedBox(width: 8),
-          const SizedBox(
-            width: 60,
-            child: Text('0'),
+          Expanded(
+            child: Align(
+              alignment:
+                  Alignment.centerRight,
+              child: Text(
+                value.toString(),
+              ),
+            ),
           ),
           const SizedBox(width: 8),
-          const Text('Weight (kg)'),
+          Container(
+            width: 1,
+            height: 24,
+            color: Colors.grey,
+          ),
           const SizedBox(width: 8),
-          Text('0.00'),
+          SizedBox(
+            width: 80,
+            child: Align(
+              alignment:
+                  Alignment.centerRight,
+              child: Text(
+                '$weight kg',
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -34,32 +58,52 @@ class CurrencySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final currency = CurrencyData();
+
     return Column(
       children: [
-        currencyRow('PP'),
-        currencyRow('GP'),
-        currencyRow('SP'),
-        currencyRow('CP'),
+        currencyRow(
+          'PP',
+          currency.pp,
+        ),
+        currencyRow(
+          'GP',
+          currency.gp,
+        ),
+        currencyRow(
+          'SP',
+          currency.sp,
+        ),
+        currencyRow(
+          'CP',
+          currency.cp,
+        ),
         const Divider(),
-        const Row(
+        Row(
           children: [
-            Expanded(
+            const Expanded(
               child: Text(
                 'Total GP Value',
               ),
             ),
-            Text('0'),
+            Text(
+              currency.totalGpValue
+                  .toStringAsFixed(2),
+            ),
           ],
         ),
         const SizedBox(height: 8),
-        const Row(
+        Row(
           children: [
-            Expanded(
+            const Expanded(
               child: Text(
                 'Total Weight (kg)',
               ),
             ),
-            Text('0.00'),
+            Text(
+              currency.totalWeight
+                  .toStringAsFixed(2),
+            ),
           ],
         ),
       ],
