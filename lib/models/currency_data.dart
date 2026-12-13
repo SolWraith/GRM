@@ -11,8 +11,17 @@ class CurrencyData {
     this.cp = 0,
   });
 
+  double weightForCoins(
+    int amount,
+  ) {
+    return amount * 0.01;
+  }
+
   double get totalWeight {
-    return (pp + gp + sp + cp) * 0.01;
+    return weightForCoins(pp) +
+        weightForCoins(gp) +
+        weightForCoins(sp) +
+        weightForCoins(cp);
   }
 
   double get totalGpValue {
@@ -21,4 +30,16 @@ class CurrencyData {
         (sp * 0.1) +
         (cp * 0.01);
   }
+
+  double get ppWeight =>
+      weightForCoins(pp);
+
+  double get gpWeight =>
+      weightForCoins(gp);
+
+  double get spWeight =>
+      weightForCoins(sp);
+
+  double get cpWeight =>
+      weightForCoins(cp);
 }
