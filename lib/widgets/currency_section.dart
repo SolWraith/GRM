@@ -18,28 +18,53 @@ class _CurrencySectionState
   final CurrencyData currency =
       CurrencyData();
 
-  final TextEditingController gpController =
+  final ppController =
       TextEditingController();
 
-  void addToGp() {
-    final value =
-        int.tryParse(gpController.text);
+  final gpController =
+      TextEditingController();
 
+  final spController =
+      TextEditingController();
+
+  final cpController =
+      TextEditingController();
+
+  void modifyCurrency(
+    int? value,
+    String type,
+    bool add,
+  ) {
     if (value == null) {
       return;
     }
 
     setState(() {
-      currency.gp += value;
-    });
+      switch (type) {
+        case 'PP':
+          currency.pp += add ? value : -value;
+          break;
 
-    gpController.clear();
+        case 'GP':
+          currency.gp += add ? value : -value;
+          break;
+
+        case 'SP':
+          currency.sp += add ? value : -value;
+          break;
+
+        case 'CP':
+          currency.cp += add ? value : -value;
+          break;
+      }
+    });
   }
 
-  Widget simpleRow({
+  Widget currencyRow({
     required String label,
     required int amount,
     required double weight,
+    required TextEditingController controller,
   }) {
     final amountColor =
         amount < 0 ? Colors.red : null;
@@ -90,78 +115,56 @@ class _CurrencySectionState
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget gpRow() {
-    final amountColor =
-        currency.gp < 0 ? Colors.red : null;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: 2,
-      ),
-      child: Row(
-        children: [
-          const SizedBox(
-            width: 40,
-            child: Text('GP'),
-          ),
 
           const SizedBox(width: 8),
 
-          Expanded(
-            child: Align(
-              alignment:
-                  Alignment.centerRight,
-              child: Text(
-                currency.gp.toString(),
-                style: TextStyle(
-                  color: amountColor,
-                ),
-              ),
-            ),
+          IconButton(
+            onPressed: () {
+              final value =
+                  int.tryParse(
+                controller.text,
+              );
+
+              modifyCurrency(
+                value,
+                label,
+                false,
+              );
+
+              controller.clear();
+            },
+            icon:
+                const Icon(Icons.remove),
           ),
-
-          const SizedBox(width: 8),
-
-          Container(
-            width: 1,
-            height: 24,
-            color: Colors.grey,
-          ),
-
-          const SizedBox(width: 8),
 
           SizedBox(
-            width: 90,
-            child: Align(
-              alignment:
-                  Alignment.centerRight,
-              child: Text(
-                '${currency.gpWeight.toStringAsFixed(2)} kg',
-              ),
-            ),
-          ),
-
-          const SizedBox(width: 8),
-
-          SizedBox(
-            width: 80,
+            width: 70,
             child: TextField(
-              controller: gpController,
+              controller: controller,
               keyboardType:
                   TextInputType.number,
+              textAlign:
+                  TextAlign.center,
             ),
           ),
 
           IconButton(
-            onPressed: addToGp,
-            icon: const Icon(
-              Icons.add,
-            ),
+            onPressed: () {
+              final value =
+                  int.tryParse(
+                controller.text,
+              );
+
+              modifyCurrency(
+                value,
+                label,
+                true,
+              );
+
+              controller.clear();
+            },
+            icon:
+                const Icon(Icons.add),
           ),
         ],
       ),
@@ -172,24 +175,32 @@ class _CurrencySectionState
   Widget build(BuildContext context) {
     return Column(
       children: [
-        simpleRow(
+        currencyRow(
           label: 'PP',
           amount: currency.pp,
           weight: currency.ppWeight,
+          controller: ppController,
         ),
 
-        gpRow(),
+        currencyRow(
+          label: 'GP',
+          amount: currency.gp,
+          weight: currency.gpWeight,
+          controller: gpController,
+        ),
 
-        simpleRow(
+        currencyRow(
           label: 'SP',
           amount: currency.sp,
           weight: currency.spWeight,
+          controller: spController,
         ),
 
-        simpleRow(
+        currencyRow(
           label: 'CP',
           amount: currency.cp,
           weight: currency.cpWeight,
+          controller: cpController,
         ),
 
         const Divider(),
@@ -198,7 +209,7 @@ class _CurrencySectionState
           children: [
             const Expanded(
               child: Text(
-                'Total GP Value',
+                'Tot. GP value',
               ),
             ),
             Text(
@@ -214,12 +225,11 @@ class _CurrencySectionState
           children: [
             const Expanded(
               child: Text(
-                'Total Weight (kg)',
+                'Tot. weight',
               ),
             ),
             Text(
-              currency.totalWeight
-                  .toStringAsFixed(2),
+              '${currency.totalWeight.toStringAsFixed(2)} kg',
             ),
           ],
         ),
