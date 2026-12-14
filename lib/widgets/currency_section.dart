@@ -67,17 +67,25 @@ class _CurrencySectionState
     required TextEditingController controller,
   }) {
     final amountColor =
-        amount < 0 ? Colors.red : null;
+        amount < 0 ? Colors.red : const Color(0xFF400000);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: 2,
-      ),
+    const weightStyle = TextStyle(
+      fontSize: 11,
+      color: Color(0xFF400000),
+    );
+
+    return SizedBox(
+      height: 40,
       child: Row(
         children: [
           SizedBox(
-            width: 40,
-            child: Text(label),
+            width: 28,
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: Color(0xFF400000),
+              ),
+            ),
           ),
 
           const SizedBox(width: 8),
@@ -88,6 +96,7 @@ class _CurrencySectionState
                   Alignment.centerRight,
               child: Text(
                 amount.toString(),
+                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: amountColor,
                 ),
@@ -97,28 +106,26 @@ class _CurrencySectionState
 
           const SizedBox(width: 8),
 
-          Container(
-            width: 1,
-            height: 24,
-            color: Colors.grey,
-          ),
-
-          const SizedBox(width: 8),
-
           SizedBox(
-            width: 90,
+            width: 65,
             child: Align(
               alignment:
                   Alignment.centerRight,
               child: Text(
                 '${weight.toStringAsFixed(2)} kg',
+                style: weightStyle,
               ),
             ),
           ),
 
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
 
           IconButton(
+            visualDensity:
+                VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints:
+                const BoxConstraints(),
             onPressed: () {
               final value =
                   int.tryParse(
@@ -137,18 +144,61 @@ class _CurrencySectionState
                 const Icon(Icons.remove),
           ),
 
+          const SizedBox(width: 4),
+
           SizedBox(
-            width: 70,
+            width: 63,
             child: TextField(
               controller: controller,
               keyboardType:
                   TextInputType.number,
               textAlign:
                   TextAlign.center,
+              decoration:
+                  InputDecoration(
+                hintText: '0',
+                isDense: true,
+                contentPadding:
+                    const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 6,
+                ),
+                enabledBorder:
+                    OutlineInputBorder(
+                  borderRadius:
+                      BorderRadius.circular(6),
+                  borderSide:
+                      const BorderSide(
+                    color: Color(
+                      0xFF400000,
+                    ),
+                    width: 1,
+                  ),
+                ),
+                focusedBorder:
+                    OutlineInputBorder(
+                  borderRadius:
+                      BorderRadius.circular(6),
+                  borderSide:
+                      const BorderSide(
+                    color: Color(
+                      0xFF400000,
+                    ),
+                    width: 1,
+                  ),
+                ),
+              ),
             ),
           ),
 
+          const SizedBox(width: 4),
+
           IconButton(
+            visualDensity:
+                VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints:
+                const BoxConstraints(),
             onPressed: () {
               final value =
                   int.tryParse(
@@ -173,67 +223,88 @@ class _CurrencySectionState
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        currencyRow(
-          label: 'PP',
-          amount: currency.pp,
-          weight: currency.ppWeight,
-          controller: ppController,
-        ),
-
-        currencyRow(
-          label: 'GP',
-          amount: currency.gp,
-          weight: currency.gpWeight,
-          controller: gpController,
-        ),
-
-        currencyRow(
-          label: 'SP',
-          amount: currency.sp,
-          weight: currency.spWeight,
-          controller: spController,
-        ),
-
-        currencyRow(
-          label: 'CP',
-          amount: currency.cp,
-          weight: currency.cpWeight,
-          controller: cpController,
-        ),
-
-        const Divider(),
-
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Tot. GP value',
-              ),
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment:
+            CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              children: [
+                currencyRow(
+                  label: 'PP',
+                  amount: currency.pp,
+                  weight: currency.ppWeight,
+                  controller: ppController,
+                ),
+                currencyRow(
+                  label: 'GP',
+                  amount: currency.gp,
+                  weight: currency.gpWeight,
+                  controller: gpController,
+                ),
+                currencyRow(
+                  label: 'SP',
+                  amount: currency.sp,
+                  weight: currency.spWeight,
+                  controller: spController,
+                ),
+                currencyRow(
+                  label: 'CP',
+                  amount: currency.cp,
+                  weight: currency.cpWeight,
+                  controller: cpController,
+                ),
+                const Divider(),
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Tot. GP value',
+                        style: TextStyle(
+                          color:
+                              Color(0xFF400000),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      currency.totalGpValue
+                          .toStringAsFixed(2),
+                      style: const TextStyle(
+                        color:
+                            Color(0xFF400000),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Tot. weight',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color:
+                              Color(0xFF400000),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '${currency.totalWeight.toStringAsFixed(2)} kg',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color:
+                            Color(0xFF400000),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-            Text(
-              currency.totalGpValue
-                  .toStringAsFixed(2),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 4),
-
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Tot. weight',
-              ),
-            ),
-            Text(
-              '${currency.totalWeight.toStringAsFixed(2)} kg',
-            ),
-          ],
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 }
