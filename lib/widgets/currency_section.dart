@@ -2,21 +2,51 @@ import 'package:flutter/material.dart';
 
 import '../models/currency_data.dart';
 
-class CurrencySection extends StatelessWidget {
+class CurrencySection extends StatefulWidget {
   const CurrencySection({
     super.key,
   });
 
-  Widget currencyRow(
-    String label,
-    int value,
-  ) {
-    final weight =
-        (value * 0.01).toStringAsFixed(2);
+  @override
+  State<CurrencySection> createState() =>
+      _CurrencySectionState();
+}
+
+class _CurrencySectionState
+    extends State<CurrencySection> {
+
+  final CurrencyData currency =
+      CurrencyData();
+
+  final TextEditingController gpController =
+      TextEditingController();
+
+  void addToGp() {
+    final value =
+        int.tryParse(gpController.text);
+
+    if (value == null) {
+      return;
+    }
+
+    setState(() {
+      currency.gp += value;
+    });
+
+    gpController.clear();
+  }
+
+  Widget simpleRow({
+    required String label,
+    required int amount,
+    required double weight,
+  }) {
+    final amountColor =
+        amount < 0 ? Colors.red : null;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: 4,
+        vertical: 2,
       ),
       child: Row(
         children: [
@@ -24,31 +54,113 @@ class CurrencySection extends StatelessWidget {
             width: 40,
             child: Text(label),
           ),
+
           const SizedBox(width: 8),
+
           Expanded(
             child: Align(
               alignment:
                   Alignment.centerRight,
               child: Text(
-                value.toString(),
+                amount.toString(),
+                style: TextStyle(
+                  color: amountColor,
+                ),
               ),
             ),
           ),
+
           const SizedBox(width: 8),
+
           Container(
             width: 1,
             height: 24,
             color: Colors.grey,
           ),
+
           const SizedBox(width: 8),
+
           SizedBox(
-            width: 80,
+            width: 90,
             child: Align(
               alignment:
                   Alignment.centerRight,
               child: Text(
-                '$weight kg',
+                '${weight.toStringAsFixed(2)} kg',
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget gpRow() {
+    final amountColor =
+        currency.gp < 0 ? Colors.red : null;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: 2,
+      ),
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 40,
+            child: Text('GP'),
+          ),
+
+          const SizedBox(width: 8),
+
+          Expanded(
+            child: Align(
+              alignment:
+                  Alignment.centerRight,
+              child: Text(
+                currency.gp.toString(),
+                style: TextStyle(
+                  color: amountColor,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(width: 8),
+
+          Container(
+            width: 1,
+            height: 24,
+            color: Colors.grey,
+          ),
+
+          const SizedBox(width: 8),
+
+          SizedBox(
+            width: 90,
+            child: Align(
+              alignment:
+                  Alignment.centerRight,
+              child: Text(
+                '${currency.gpWeight.toStringAsFixed(2)} kg',
+              ),
+            ),
+          ),
+
+          const SizedBox(width: 8),
+
+          SizedBox(
+            width: 80,
+            child: TextField(
+              controller: gpController,
+              keyboardType:
+                  TextInputType.number,
+            ),
+          ),
+
+          IconButton(
+            onPressed: addToGp,
+            icon: const Icon(
+              Icons.add,
             ),
           ),
         ],
@@ -58,27 +170,30 @@ class CurrencySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currency = CurrencyData();
-
     return Column(
       children: [
-        currencyRow(
-          'PP',
-          currency.pp,
+        simpleRow(
+          label: 'PP',
+          amount: currency.pp,
+          weight: currency.ppWeight,
         ),
-        currencyRow(
-          'GP',
-          currency.gp,
+
+        gpRow(),
+
+        simpleRow(
+          label: 'SP',
+          amount: currency.sp,
+          weight: currency.spWeight,
         ),
-        currencyRow(
-          'SP',
-          currency.sp,
+
+        simpleRow(
+          label: 'CP',
+          amount: currency.cp,
+          weight: currency.cpWeight,
         ),
-        currencyRow(
-          'CP',
-          currency.cp,
-        ),
+
         const Divider(),
+
         Row(
           children: [
             const Expanded(
@@ -92,7 +207,9 @@ class CurrencySection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+
+        const SizedBox(height: 4),
+
         Row(
           children: [
             const Expanded(
