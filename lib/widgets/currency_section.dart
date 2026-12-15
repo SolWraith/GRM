@@ -67,15 +67,12 @@ class _CurrencySectionState
     required TextEditingController controller,
   }) {
     final amountColor =
-        amount < 0 ? Colors.red : const Color(0xFF400000);
-
-    const weightStyle = TextStyle(
-      fontSize: 11,
-      color: Color(0xFF400000),
-    );
+        amount < 0
+            ? Colors.red
+            : const Color(0xFF400000);
 
     return SizedBox(
-      height: 40,
+      height: 42,
       child: Row(
         children: [
           SizedBox(
@@ -96,7 +93,6 @@ class _CurrencySectionState
                   Alignment.centerRight,
               child: Text(
                 amount.toString(),
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: amountColor,
                 ),
@@ -104,21 +100,35 @@ class _CurrencySectionState
             ),
           ),
 
-          const SizedBox(width: 8),
+          const SizedBox(width: 6),
+
+          Container(
+            width: 1,
+            height: 30,
+            color: const Color(
+              0xFF400000,
+            ),
+          ),
+
+          const SizedBox(width: 6),
 
           SizedBox(
-            width: 70,
+            width: 82,
             child: Align(
               alignment:
                   Alignment.centerRight,
               child: Text(
                 '${weight.toStringAsFixed(2)} kg',
-                style: weightStyle,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color:
+                      Color(0xFF400000),
+                ),
               ),
             ),
           ),
 
-          const SizedBox(width: 2),
+          const SizedBox(width: 10),
 
           SizedBox(
             width: 22,
@@ -163,8 +173,10 @@ class _CurrencySectionState
               decoration:
                   InputDecoration(
                 hintText: '0',
-                hintStyle: const TextStyle(
-                  color: Color(0xB3400000),
+                hintStyle:
+                    const TextStyle(
+                  color:
+                      Color(0xB3400000),
                 ),
                 isDense: true,
                 contentPadding:
@@ -175,25 +187,27 @@ class _CurrencySectionState
                 enabledBorder:
                     OutlineInputBorder(
                   borderRadius:
-                      BorderRadius.circular(6),
+                      BorderRadius.circular(
+                    6,
+                  ),
                   borderSide:
                       const BorderSide(
                     color: Color(
                       0xFF400000,
                     ),
-                    width: 1,
                   ),
                 ),
                 focusedBorder:
                     OutlineInputBorder(
                   borderRadius:
-                      BorderRadius.circular(6),
+                      BorderRadius.circular(
+                    6,
+                  ),
                   borderSide:
                       const BorderSide(
                     color: Color(
                       0xFF400000,
                     ),
-                    width: 1,
                   ),
                 ),
               ),
@@ -207,10 +221,14 @@ class _CurrencySectionState
             height: 22,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
+                backgroundColor:
+                    Colors.green,
+                foregroundColor:
+                    Colors.white,
+                padding:
+                    EdgeInsets.zero,
+                minimumSize:
+                    Size.zero,
               ),
               onPressed: () {
                 final value =
@@ -238,90 +256,87 @@ class _CurrencySectionState
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              children: [
-                currencyRow(
-                  label: 'PP',
-                  amount: currency.pp,
-                  weight: currency.ppWeight,
-                  controller: ppController,
+    return Column(
+      children: [
+        currencyRow(
+          label: 'PP',
+          amount: currency.pp,
+          weight: currency.ppWeight,
+          controller: ppController,
+        ),
+
+        currencyRow(
+          label: 'GP',
+          amount: currency.gp,
+          weight: currency.gpWeight,
+          controller: gpController,
+        ),
+
+        currencyRow(
+          label: 'SP',
+          amount: currency.sp,
+          weight: currency.spWeight,
+          controller: spController,
+        ),
+
+        currencyRow(
+          label: 'CP',
+          amount: currency.cp,
+          weight: currency.cpWeight,
+          controller: cpController,
+        ),
+
+        const Divider(
+          color: Color(0xFF400000),
+        ),
+
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Tot. GP value',
+                style: TextStyle(
+                  color:
+                      Color(0xFF400000),
                 ),
-                currencyRow(
-                  label: 'GP',
-                  amount: currency.gp,
-                  weight: currency.gpWeight,
-                  controller: gpController,
-                ),
-                currencyRow(
-                  label: 'SP',
-                  amount: currency.sp,
-                  weight: currency.spWeight,
-                  controller: spController,
-                ),
-                currencyRow(
-                  label: 'CP',
-                  amount: currency.cp,
-                  weight: currency.cpWeight,
-                  controller: cpController,
-                ),
-                const Divider(
-                  color: Color(0xFF400000),
-                ),
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text(
-                        'Tot. GP value',
-                        style: TextStyle(
-                          color:
-                              Color(0xFF400000),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      currency.totalGpValue
-                          .toStringAsFixed(2),
-                      style: const TextStyle(
-                        color:
-                            Color(0xFF400000),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text(
-                        'Tot. weight',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color:
-                              Color(0xFF400000),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '${currency.totalWeight.toStringAsFixed(2)} kg',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color:
-                            Color(0xFF400000),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
-        ],
-      ),
+            Text(
+              currency.totalGpValue
+                  .toStringAsFixed(2),
+              style: const TextStyle(
+                color:
+                    Color(0xFF400000),
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 4),
+
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Tot. weight',
+                style: TextStyle(
+                  fontSize: 11,
+                  color:
+                      Color(0xFF400000),
+                ),
+              ),
+            ),
+            Text(
+              '${currency.totalWeight.toStringAsFixed(2)} kg',
+              style: const TextStyle(
+                fontSize: 11,
+                color:
+                    Color(0xFF400000),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
