@@ -60,17 +60,35 @@ class _CurrencySectionState
     });
   }
 
-  Widget currencyRow({
+  Widget operationButton({
+    required bool add,
+    required VoidCallback onPressed,
+  }) {
+    return SizedBox(
+      width: 22,
+      height: 22,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor:
+              add ? Colors.green : Colors.red,
+          foregroundColor: Colors.white,
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+        ),
+        onPressed: onPressed,
+        child: FittedBox(
+          child: Text(
+            add ? '+' : '-',
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget amountColumn({
     required String label,
     required int amount,
-    required double weight,
-    required TextEditingController controller,
   }) {
-    final amountColor =
-        amount < 0
-            ? Colors.red
-            : const Color(0xFF400000);
-
     return SizedBox(
       height: 42,
       child: Row(
@@ -84,9 +102,7 @@ class _CurrencySectionState
               ),
             ),
           ),
-
           const SizedBox(width: 8),
-
           Expanded(
             child: Align(
               alignment:
@@ -94,70 +110,62 @@ class _CurrencySectionState
               child: Text(
                 amount.toString(),
                 style: TextStyle(
-                  color: amountColor,
+                  color: amount < 0
+                      ? Colors.red
+                      : const Color(
+                          0xFF400000,
+                        ),
                 ),
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
 
-          const SizedBox(width: 6),
-
-          Container(
-            width: 1,
-            height: 30,
-            color: const Color(
-              0xFF400000,
-            ),
+  Widget weightColumn(
+    double weight,
+  ) {
+    return SizedBox(
+      height: 42,
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Text(
+          '${weight.toStringAsFixed(2)} kg',
+          style: const TextStyle(
+            fontSize: 11,
+            color: Color(0xFF400000),
           ),
+        ),
+      ),
+    );
+  }
 
-          const SizedBox(width: 6),
+  Widget controlsColumn({
+    required String label,
+    required TextEditingController controller,
+  }) {
+    return SizedBox(
+      height: 42,
+      child: Row(
+        children: [
+          operationButton(
+            add: false,
+            onPressed: () {
+              final value =
+                  int.tryParse(
+                controller.text,
+              );
 
-          SizedBox(
-            width: 82,
-            child: Align(
-              alignment:
-                  Alignment.centerRight,
-              child: Text(
-                '${weight.toStringAsFixed(2)} kg',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color:
-                      Color(0xFF400000),
-                ),
-              ),
-            ),
-          ),
+              modifyCurrency(
+                value,
+                label,
+                false,
+              );
 
-          const SizedBox(width: 10),
-
-          SizedBox(
-            width: 22,
-            height: 22,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
-              ),
-              onPressed: () {
-                final value =
-                    int.tryParse(
-                  controller.text,
-                );
-
-                modifyCurrency(
-                  value,
-                  label,
-                  false,
-                );
-
-                controller.clear();
-              },
-              child: const FittedBox(
-                child: Text('-'),
-              ),
-            ),
+              controller.clear();
+            },
           ),
 
           const SizedBox(width: 2),
@@ -176,7 +184,7 @@ class _CurrencySectionState
                 hintStyle:
                     const TextStyle(
                   color:
-                      Color(0xB3400000),
+                      Color(0x80400000),
                 ),
                 isDense: true,
                 contentPadding:
@@ -216,38 +224,22 @@ class _CurrencySectionState
 
           const SizedBox(width: 2),
 
-          SizedBox(
-            width: 22,
-            height: 22,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor:
-                    Colors.green,
-                foregroundColor:
-                    Colors.white,
-                padding:
-                    EdgeInsets.zero,
-                minimumSize:
-                    Size.zero,
-              ),
-              onPressed: () {
-                final value =
-                    int.tryParse(
-                  controller.text,
-                );
+          operationButton(
+            add: true,
+            onPressed: () {
+              final value =
+                  int.tryParse(
+                controller.text,
+              );
 
-                modifyCurrency(
-                  value,
-                  label,
-                  true,
-                );
+              modifyCurrency(
+                value,
+                label,
+                true,
+              );
 
-                controller.clear();
-              },
-              child: const FittedBox(
-                child: Text('+'),
-              ),
-            ),
+              controller.clear();
+            },
           ),
         ],
       ),
@@ -258,32 +250,97 @@ class _CurrencySectionState
   Widget build(BuildContext context) {
     return Column(
       children: [
-        currencyRow(
-          label: 'PP',
-          amount: currency.pp,
-          weight: currency.ppWeight,
-          controller: ppController,
-        ),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment:
+                CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 42,
+                child: Column(
+                  children: [
+                    amountColumn(
+                      label: 'PP',
+                      amount: currency.pp,
+                    ),
+                    amountColumn(
+                      label: 'GP',
+                      amount: currency.gp,
+                    ),
+                    amountColumn(
+                      label: 'SP',
+                      amount: currency.sp,
+                    ),
+                    amountColumn(
+                      label: 'CP',
+                      amount: currency.cp,
+                    ),
+                  ],
+                ),
+              ),
 
-        currencyRow(
-          label: 'GP',
-          amount: currency.gp,
-          weight: currency.gpWeight,
-          controller: gpController,
-        ),
+              const SizedBox(width: 6),
 
-        currencyRow(
-          label: 'SP',
-          amount: currency.sp,
-          weight: currency.spWeight,
-          controller: spController,
-        ),
+              Container(
+                width: 1,
+                color: const Color(
+                  0xFF400000,
+                ),
+              ),
 
-        currencyRow(
-          label: 'CP',
-          amount: currency.cp,
-          weight: currency.cpWeight,
-          controller: cpController,
+              const SizedBox(width: 6),
+
+              SizedBox(
+                width: 82,
+                child: Column(
+                  children: [
+                    weightColumn(
+                      currency.ppWeight,
+                    ),
+                    weightColumn(
+                      currency.gpWeight,
+                    ),
+                    weightColumn(
+                      currency.spWeight,
+                    ),
+                    weightColumn(
+                      currency.cpWeight,
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(width: 10),
+
+              Expanded(
+                flex: 35,
+                child: Column(
+                  children: [
+                    controlsColumn(
+                      label: 'PP',
+                      controller:
+                          ppController,
+                    ),
+                    controlsColumn(
+                      label: 'GP',
+                      controller:
+                          gpController,
+                    ),
+                    controlsColumn(
+                      label: 'SP',
+                      controller:
+                          spController,
+                    ),
+                    controlsColumn(
+                      label: 'CP',
+                      controller:
+                          cpController,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
 
         const Divider(
