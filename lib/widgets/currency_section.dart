@@ -107,7 +107,7 @@ class _CurrencySectionState
           const SizedBox(width: 8),
 
           SizedBox(
-            width: 65,
+            width: 70,
             child: Align(
               alignment:
                   Alignment.centerRight,
@@ -118,33 +118,39 @@ class _CurrencySectionState
             ),
           ),
 
-          const SizedBox(width: 4),
+          const SizedBox(width: 2),
 
-          IconButton(
-            visualDensity:
-                VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints:
-                const BoxConstraints(),
-            onPressed: () {
-              final value =
-                  int.tryParse(
-                controller.text,
-              );
+          SizedBox(
+            width: 22,
+            height: 22,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+              ),
+              onPressed: () {
+                final value =
+                    int.tryParse(
+                  controller.text,
+                );
 
-              modifyCurrency(
-                value,
-                label,
-                false,
-              );
+                modifyCurrency(
+                  value,
+                  label,
+                  false,
+                );
 
-              controller.clear();
-            },
-            icon:
-                const Icon(Icons.remove),
+                controller.clear();
+              },
+              child: const FittedBox(
+                child: Text('-'),
+              ),
+            ),
           ),
 
-          const SizedBox(width: 4),
+          const SizedBox(width: 2),
 
           SizedBox(
             width: 63,
@@ -157,10 +163,13 @@ class _CurrencySectionState
               decoration:
                   InputDecoration(
                 hintText: '0',
+                hintStyle: const TextStyle(
+                  color: Color(0xB3400000),
+                ),
                 isDense: true,
                 contentPadding:
                     const EdgeInsets.symmetric(
-                  vertical: 8,
+                  vertical: 4,
                   horizontal: 6,
                 ),
                 enabledBorder:
@@ -191,30 +200,36 @@ class _CurrencySectionState
             ),
           ),
 
-          const SizedBox(width: 4),
+          const SizedBox(width: 2),
 
-          IconButton(
-            visualDensity:
-                VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints:
-                const BoxConstraints(),
-            onPressed: () {
-              final value =
-                  int.tryParse(
-                controller.text,
-              );
+          SizedBox(
+            width: 22,
+            height: 22,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+              ),
+              onPressed: () {
+                final value =
+                    int.tryParse(
+                  controller.text,
+                );
 
-              modifyCurrency(
-                value,
-                label,
-                true,
-              );
+                modifyCurrency(
+                  value,
+                  label,
+                  true,
+                );
 
-              controller.clear();
-            },
-            icon:
-                const Icon(Icons.add),
+                controller.clear();
+              },
+              child: const FittedBox(
+                child: Text('+'),
+              ),
+            ),
           ),
         ],
       ),
@@ -255,7 +270,9 @@ class _CurrencySectionState
                   weight: currency.cpWeight,
                   controller: cpController,
                 ),
-                const Divider(),
+                const Divider(
+                  color: Color(0xFF400000),
+                ),
                 Row(
                   children: [
                     const Expanded(

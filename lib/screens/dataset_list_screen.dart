@@ -44,18 +44,40 @@ class _DatasetListScreenState
       context: context,
       builder: (context) {
         return AlertDialog(
+          backgroundColor: const Color(
+            0xFFC6C195
+          ),
           title: const Text(
             'Create Dataset',
           ),
           content: TextField(
+            style: const TextStyle(
+              color: Color(0xFF400000),
+            ),
             controller: controller,
-            decoration:
-                const InputDecoration(
+            decoration: const InputDecoration(
               hintText: 'Dataset Name',
+              hintStyle: TextStyle(
+                color: Color(0xAA400000),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: Color(0xFF400000),
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: Color(0xFF400000),
+                ),
+              ),
             ),
           ),
           actions: [
             TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor:
+                    const Color(0xFF400000),
+              ),
               onPressed: () {
                 Navigator.pop(context);
               },
@@ -64,6 +86,12 @@ class _DatasetListScreenState
               ),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor:
+                    const Color(0xFFF0F0B0),
+                foregroundColor:
+                    const Color(0xFF400000),
+              ),
               onPressed: () {
                 final name =
                     controller.text.trim();
